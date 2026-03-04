@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Emergency Audio Upload</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    button, input { margin: 10px 0; }
+    audio { margin-top: 10px; display: block; }
+    #status { margin: 10px 0; font-weight: bold; }
+    #result { margin-top: 20px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Multilingual Emergency Response</h1>
+
+  <h2>Record Live Audio</h2>
+  <button id="startBtn">Start Recording</button>
+  <button id="stopBtn" disabled>Stop Recording</button>
+  <audio id="player" controls></audio>
+  <button id="uploadBtn" disabled>Upload Recording</button>
+
+  <h2>Upload Recorded File</h2>
+  <form id="fileForm">
+    <input type="file" name="audio" accept="audio/*" required />
+    <button type="submit">Upload File</button>
+  </form>
+
+  <div id="status"></div>
+  <pre id="result"></pre>
+  <div id="status"></div>
+<div id="location"></div> <!-- NEW: display location -->
+<pre id="result"></pre>
+
+<script>
+  let userLocation = "";
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      userLocation = lat + "," + lng;
+
+      // Print location on screen
+      const locationDiv = document.getElementById("location");
+      locationDiv.innerHTML = `
+        <b>Current Location:</b><br>
+        Latitude: ${lat}<br>
+        Longitude: ${lng}<br>
+        <a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank">
+          View on Google Maps
+        </a>
+      `;
+    },
+    (err) => { 
+      console.warn("Geolocation error:", err); 
+      document.getElementById("location").textContent = "Location unavailable.";
+    }
+  );
+
+  async function sendFormData(formData) {
+    if (userLocation) {
+      formData.append("location", userLocation);
+      formData.append("google_maps_url", "https://www.google.com/maps?q=" + userLocation);
+    }
+    document.getElementById("status").textContent = "Uploading...";
+    const resp = await fetch("/upload", { method: "POST", body: formData });
+    const data = await resp.json();
+    document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+    document.getElementById("status").textContent = "Done.";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+Flask==3.0.3
+flask-cors==4.0.1
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart>=0.0.9
+requests>=2.31.0
+torch>=2.2.0; platform_system != 'Windows' or platform_machine == 'x86_64'
+torchaudio>=2.2.0; platform_system != 'Windows' or platform_machine == 'x86_64'
+transformers==4.42.4
+accelerate>=0.33.0
+sentencepiece
+protobuf<5
+openai-whisper==20231117
+numpy
+soundfile
+ffmpeg-python
+python-dotenv
+sqlalchemy>=2.0.0
+requests>=2.31.0
+

@@ -1,0 +1,42 @@
+# -----------------
+# Project-specific ignores
+# -----------------
+dataset-voice record/
+dataset-voice record_16k/
+models/
+# -----------------
+# Python ignores
+# -----------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/project files
+.vscode/
+.idea/
+
+# Compiled / build artifacts
+build/
+dist/
+*.egg-info/
+
+
